@@ -1,0 +1,17 @@
+# CpE 414 Final Examination Compliance Matrix — Pinoyflux
+
+Source of truth: Official 6-page `CpE 414 – Embedded Systems` Final Examination PDF (Pampanga State University, CEA) — verified directly in-session on November 27, 2026.
+
+| Requirement | Rubric Impact | Existing Implementation (Pre-Upgrade) | Current Status | Software Verification | Hardware / Cloud Verification |
+|---|---|---|---|---|---|
+| **AUTO Mode** (Live dashboard, recommendations, 3-min DB logging + log table) | Mandatory (-1/3 score if missing/incomplete; invalidated if DB fails) | Partial live dashboard; volatile in-memory array | Implemented (`#overview`, `#auto`, `logger.js`, `alerts.js`) | Software-tested (`npm test` + live headless Chrome QA) | Awaiting physical hardware |
+| **MAINTENANCE Mode** (Pause AUTO, sensor check on request, manual actuator controls) | Mandatory (-1/3 score if missing/incomplete) | Missing | Implemented (`#maintenance`, `commands.js`) | Software-tested (`modes-simulator.test.js` + Chrome QA) | Awaiting physical hardware |
+| **SLEEP Mode** (Sleep/Wake buttons, awake/asleep status + last change, last-known snapshot, DB sensor & sleep logs with duration, return to AUTO) | Mandatory (-1/3 score if missing/incomplete; invalidated if DB fails) | Missing | Implemented (`#sleep`, `commands.js`, `sleep_sessions`) | Software-tested (`modes-simulator.test.js` + Chrome QA) | Awaiting Arduino `SLEEP_MODE_PWR_DOWN` + ESP interrupt test |
+| **Offline + Online Database & Auto-Sync** (SQLite + Supabase PostgreSQL + automatic sync) | Mandatory (invalidates AUTO & SLEEP if nonfunctional) | Missing | Implemented (`sqlite.js`, `supabase.js`, `sync.js`) | Software-tested (`database-sync.test.js`) | **Cloud-tested LIVE against Supabase (18 queued local records synced -> 0 pending, 0 failed)** |
+| **36-Hour Testing & 3-Min Logging** (180s interval, multi-session date/start/end tracking) | 20 pts | Missing | Implemented (`#testing`, `testing.js`, `logger.js`) | Software-tested (`extra-features.test.js` + Chrome QA) | Awaiting 36h genuine physical hardware run |
+| **Extra: Secure Login** | +2 pts | Missing | Implemented (`auth.js`, dedicated `/login` page, server-side auth & CSRF, authorized local setup, Admin/Viewer RBAC) | Software-tested (`auth-security.test.js` + Chrome QA) | Complete (local offline auth) |
+| **Extra: EEPROM & AP Config Support** | +5 pts | Missing | Website UI & `UPDATE_CONFIG` protocol implemented (`#settings`) | Software-tested | Awaiting ESP AP (`192.168.4.1`) + EEPROM firmware |
+| **Extra: PDF Log Generation** | +3 pts | Missing (CSV only) | Implemented (`pdf.js`, `#reports`, sensor/sleep/testing PDFs + CSV) | Software-tested (`extra-features.test.js`) | Genuine PDFs await hardware data |
+| **Extra: Advanced Environmental Analytics** | Up to +5 pts (subject to instructor approval) | Missing | Implemented (`analytics.js`, `#analytics`) | Software-tested (`extra-features.test.js`) | Genuine analytics await hardware data |
+| **Extra: Intelligent Alert & Incident Management** | Up to +5 pts (subject to instructor approval) | Missing | Implemented (`alerts.js`, `#alerts`) | Software-tested (`extra-features.test.js`) | Threshold calibration awaits hardware |
+| **Documentation (Ch. 6–10)** | Part of 20 pts | Minimal README + outdated `docs/HARDWARE.md` | Implemented (`docs/EXAM_DOCUMENTATION_CHAPTERS_6_TO_10.md` + guides) | Verified against code | Hardware chapters owned by teammates |
